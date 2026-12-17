@@ -77,5 +77,3 @@ npm test
 
 ## 📌 Notes & Current Scope
 * **Local-Only Persistence:** High scores are stored locally in the browser's `localStorage` (`tetris.localRecords`) with no external backend or account required.
-* **Player Name Limit:** Scores accept player names from `1` to `5` characters at game over.
-* **License:** No license file is currently specified in this repository (`[LICENSE_TYPE]`).
