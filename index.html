@@ -13,6 +13,22 @@
         <div class="game-wrap">
             <canvas id="game" width="500" height="500" aria-label="Tablero de Tetris"></canvas>
 
+            <!-- Menú de inicio -->
+            <div id="menu" class="overlay" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+                <h1 id="menu-title">TETRIS</h1>
+                <button id="play" type="button">Jugar</button>
+                <button id="show-scores" type="button">Puntajes</button>
+            </div>
+
+            <!-- Lista de puntajes -->
+            <div id="scores" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="scores-title">
+                <h2 id="scores-title">PUNTAJES</h2>
+                <ol id="scores-list" class="scores-list"></ol>
+                <p id="scores-empty" class="status hidden">Todavía no hay puntajes. ¡Jugá la primera partida!</p>
+                <button id="back-menu" type="button">Volver</button>
+            </div>
+
+            <!-- Fin de partida -->
             <div id="gameover" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
                 <h2 id="gameover-title">FIN DEL JUEGO</h2>
                 <p>Puntos: <strong id="final-points">0</strong></p>
@@ -25,6 +41,7 @@
 
                 <p id="save-status" class="status" aria-live="polite"></p>
                 <button id="restart" class="hidden" type="button">Volver a Empezar</button>
+                <button id="to-menu" class="hidden" type="button">Menú principal</button>
             </div>
         </div>
 
