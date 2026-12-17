@@ -112,10 +112,14 @@ export class Renderer {
 
     _drawCells(cells, toPixels, color) {
         const { ctx } = this;
-        ctx.fillStyle = color;
         for (const [x, y] of cells) {
             const [px, py] = toPixels(x, y);
-            ctx.fillRect(px, py, CELL.w, CELL.h);
+            ctx.fillStyle = color;
+            ctx.fillRect(px + 0.5, py + 0.5, CELL.w - 1, CELL.h - 1);
+
+            // Pequeño bisel superior/izquierdo para dar volumen sin perder nitidez
+            ctx.fillStyle = "rgba(255, 255, 255, 0.22)";
+            ctx.fillRect(px + 0.5, py + 0.5, CELL.w - 1, 2);
         }
     }
 
@@ -136,7 +140,7 @@ export class Renderer {
 
     _text(text, x, y, { bold = false, size = 12, color = COLORS.TEXT, align = "center" } = {}) {
         const { ctx } = this;
-        ctx.font = `${bold ? "bold " : ""}${size}px Helvetica, Arial, sans-serif`;
+        ctx.font = `${bold ? "bold " : ""}${size}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
         ctx.fillStyle = color;
         ctx.textAlign = align;
         ctx.textBaseline = "middle";
