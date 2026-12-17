@@ -42,8 +42,13 @@ function renderList(ol, rows) {
 }
 
 function renderRanking() {
-    $("best-score").textContent = getBestScore();
-    renderList($("local-list"), getLocalRecords());
+    const records = getLocalRecords();
+    const best = records.length
+        ? records.reduce((max, r) => (r.points > max.points ? r : max), records[0])
+        : null;
+
+    $("best-score").textContent = best ? `${best.points} (${best.player})` : "0";
+    renderList($("local-list"), records);
 }
 
 function renderScores() {

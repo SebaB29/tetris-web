@@ -64,7 +64,13 @@ export class Renderer {
         if (game.current) {
             this._drawCells(game.current.cells, (x, y) => this._boardPos(x, y), COLORS.PIECE);
         }
-        this._drawCells(game.next.cells, (x, y) => this._previewPos(x, y), COLORS.PIECE);
+
+        const nextBounds = this._getBounds(game.next.cells);
+        this._drawCells(
+            game.next.cells,
+            (x, y) => this._previewPos(x, y, nextBounds),
+            COLORS.PIECE
+        );
 
         this._drawKeys();
         this._drawScore(game.points);
@@ -83,12 +89,34 @@ export class Renderer {
         ];
     }
 
-    // Equivalente a _graficar_pieza_siguiente (offset ANCHO/4, ALTO/6 del recuadro)
-    _previewPos(x, y) {
+    // Equivalente a _graficar_pieza_siguiente, centrado según el tamaño real de la pieza
+    _previewPos(x, y, bounds) {
+        const pieceW = (bounds.maxX - bounds.minX + 1) * CELL.w;
+        const pieceH = (bounds.maxY - bounds.minY + 1) * CELL.h;
+
+        // Dejamos margen superior para el texto "PIEZA SIGUIENTE"
+        const topReserved = 28;
+        const innerY = PREVIEW.y + topReserved;
+        const innerH = PREVIEW.h - topReserved;
+
+        const startX = PREVIEW.x + (PREVIEW.w - pieceW) / 2;
+        const startY = innerY + (innerH - pieceH) / 2;
+
         return [
-            PREVIEW.x + PREVIEW.w / 4 + x * CELL.w,
-            PREVIEW.y + PREVIEW.h / 6 + y * CELL.h,
+            startX + (x - bounds.minX) * CELL.w,
+            startY + (y - bounds.minY) * CELL.h,
         ];
+    }
+
+    _getBounds(cells) {
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        for (const [x, y] of cells) {
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+        }
+        return { minX, maxX, minY, maxY };
     }
 
     _drawFrame(rect) {
