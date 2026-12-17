@@ -32,3 +32,8 @@
 .scores-list .pts {
     color: #FFD700;
 }
+
+.overlay.hidden,
+.hidden {
+    display: none !important;
+}
