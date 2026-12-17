@@ -3,7 +3,6 @@
 Play a classic **Tetris** arcade game directly in your browser built with vanilla JavaScript (ES modules), HTML5 Canvas, and CSS. Featuring an 18x9 playfield, seven classic tetromino shapes with rotation validation, hard drop, pause controls, and local `localStorage` leaderboards, it runs with zero build step and includes native Node.js unit tests.
 
 👉 **Play Live:** [https://sebab29.github.io/tetris-web/](https://sebab29.github.io/tetris-web/)  
-📦 **Repository:** [https://github.com/SebaB29/tetris-web](https://github.com/SebaB29/tetris-web)
 
 ---
 
