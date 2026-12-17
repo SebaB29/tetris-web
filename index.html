@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TETRIS</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <main class="layout">
+        <div class="game-wrap">
+            <canvas id="game" width="500" height="500" aria-label="Tablero de Tetris"></canvas>
+
+            <div id="gameover" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+                <h2 id="gameover-title">FIN DEL JUEGO</h2>
+                <p>Puntos: <strong id="final-points">0</strong></p>
+
+                <form id="name-form">
+                    <label for="player-name">Ingrese su nombre (máx. 5)</label>
+                    <input id="player-name" name="player" maxlength="5" required autocomplete="off">
+                    <button type="submit">Guardar</button>
+                </form>
+
+                <p id="save-status" class="status" aria-live="polite"></p>
+                <button id="restart" class="hidden" type="button">Volver a Empezar</button>
+            </div>
+        </div>
+
+        <aside class="ranking">
+            <section>
+                <h2>Mejor puntaje</h2>
+                <p class="best"><span id="best-score">0</span></p>
+            </section>
+            <section>
+                <h2>Mis récords</h2>
+                <ol id="local-list"></ol>
+            </section>
+        </aside>
+    </main>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>
