@@ -8,11 +8,11 @@ const MARGIN_Y = 50;
 const BORDER = 5;
 
 const COLORS = {
-    BOARD: "#000000",
-    BOARD_BORDER: "#007FFF",
+    BOARD: "#080b14",
+    BOARD_BORDER: "#38bdf8",
     PIECE: "#39FF14",
     SURFACE: "#9400D3",
-    TEXT: "#FFFFFF",
+    TEXT: "#e2e8f0",
     SCORE: "#FFD700",
 };
 
@@ -81,30 +81,10 @@ export class Renderer {
         }
     }
 
-    // Equivalente a _convertir_coordenadas_a_pixels (tablero principal)
     _boardPos(x, y) {
         return [
             BOARD.x + BORDER + x * CELL.w,
             BOARD.y + BORDER + y * CELL.h,
-        ];
-    }
-
-    // Equivalente a _graficar_pieza_siguiente, centrado según el tamaño real de la pieza
-    _previewPos(x, y, bounds) {
-        const pieceW = (bounds.maxX - bounds.minX + 1) * CELL.w;
-        const pieceH = (bounds.maxY - bounds.minY + 1) * CELL.h;
-
-        // Dejamos margen superior para el texto "PIEZA SIGUIENTE"
-        const topReserved = 28;
-        const innerY = PREVIEW.y + topReserved;
-        const innerH = PREVIEW.h - topReserved;
-
-        const startX = PREVIEW.x + (PREVIEW.w - pieceW) / 2;
-        const startY = innerY + (innerH - pieceH) / 2;
-
-        return [
-            startX + (x - bounds.minX) * CELL.w,
-            startY + (y - bounds.minY) * CELL.h,
         ];
     }
 
@@ -117,6 +97,23 @@ export class Renderer {
             if (y > maxY) maxY = y;
         }
         return { minX, maxX, minY, maxY };
+    }
+
+    _previewPos(x, y, bounds) {
+        const pieceW = (bounds.maxX - bounds.minX + 1) * CELL.w;
+        const pieceH = (bounds.maxY - bounds.minY + 1) * CELL.h;
+
+        const topReserved = 28;
+        const innerY = PREVIEW.y + topReserved;
+        const innerH = PREVIEW.h - topReserved;
+
+        const startX = PREVIEW.x + (PREVIEW.w - pieceW) / 2;
+        const startY = innerY + (innerH - pieceH) / 2;
+
+        return [
+            startX + (x - bounds.minX) * CELL.w,
+            startY + (y - bounds.minY) * CELL.h,
+        ];
     }
 
     _drawFrame(rect) {
@@ -145,7 +142,6 @@ export class Renderer {
             ctx.fillStyle = color;
             ctx.fillRect(px + 0.5, py + 0.5, CELL.w - 1, CELL.h - 1);
 
-            // Pequeño bisel superior/izquierdo para dar volumen sin perder nitidez
             ctx.fillStyle = "rgba(255, 255, 255, 0.22)";
             ctx.fillRect(px + 0.5, py + 0.5, CELL.w - 1, 2);
         }
