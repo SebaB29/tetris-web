@@ -1,19 +1,3 @@
-:root {
-    --bg-page: #0b0f17;
-    --bg-panel: #131a26;
-    --bg-panel-elevated: #1a2436;
-    --border-subtle: rgba(148, 163, 184, 0.18);
-    --border-accent: #38bdf8;
-    --text-main: #f1f5f9;
-    --text-muted: #94a3b8;
-    --accent-gold: #ffd700;
-    --accent-green: #39ff14;
-    --accent-danger: #f87171;
-    --radius-lg: 14px;
-    --radius-md: 8px;
-    --shadow-card: 0 18px 40px rgba(0, 0, 0, 0.45);
-}
-
 *,
 *::before,
 *::after {
@@ -23,38 +7,138 @@
 body {
     margin: 0;
     min-height: 100dvh;
-    display: grid;
-    place-items: center;
-    padding: 20px;
-    background:
-        radial-gradient(circle at 20% 15%, rgba(56, 189, 248, 0.08), transparent 45%),
-        radial-gradient(circle at 80% 85%, rgba(148, 0, 211, 0.09), transparent 45%),
-        var(--bg-page);
-    color: var(--text-main);
-    font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: #090a10;
+    color: #f8fafc;
+    display: flex;
+    flex-direction: column;
 }
 
+.stage {
+    position: relative;
+    width: 100%;
+    flex: 1;
+    display: grid;
+    place-items: center;
+    padding: 28px 18px 40px;
+    overflow: hidden;
+}
+
+/* Fondo temático: violeta sutil + grilla */
+.stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 50% 10%, rgba(148, 0, 211, 0.28), transparent 55%),
+        radial-gradient(circle at 18% 85%, rgba(56, 189, 248, 0.14), transparent 45%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(170deg, #1b112c 0%, #0d0b18 55%, #07080f 100%);
+    background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px, 100% 100%;
+    z-index: 0;
+}
+
+/* Piezas difuminadas flotando en el fondo */
+.bg-pieces {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.ghost-piece {
+    position: absolute;
+    display: grid;
+    gap: 4px;
+    filter: blur(7px);
+    opacity: 0.18;
+}
+
+.ghost-piece i {
+    display: block;
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    background: var(--c, #38bdf8);
+    box-shadow: 0 0 18px var(--c, #38bdf8);
+}
+
+/* Mueble arcade integrado */
+.cabinet {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 860px;
+    background: linear-gradient(180deg, #22273b 0%, #141826 100%);
+    border: 2px solid rgba(255, 183, 3, 0.45);
+    border-radius: 26px;
+    padding: 18px 20px 22px;
+    box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.marquee {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    margin-bottom: 18px;
+    border-radius: 14px;
+    background: linear-gradient(90deg, rgba(148, 0, 211, 0.35), rgba(15, 23, 42, 0.9), rgba(2, 132, 199, 0.25));
+    border: 1px solid rgba(255, 215, 0, 0.35);
+}
+
+.marquee-title {
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #ffd700;
+    font-size: 16px;
+}
+
+.marquee-tag {
+    font-size: 12px;
+    color: #bae6fd;
+    letter-spacing: 1px;
+}
+
+/* Layout principal */
 .layout {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-start;
+    gap: 20px;
     justify-content: center;
-    gap: 24px;
-    width: 100%;
-    max-width: 860px;
+    align-items: stretch;
 }
 
-/* Contenedor del tablero y overlays */
 .game-wrap {
     position: relative;
     width: 500px;
     max-width: 100%;
     aspect-ratio: 1 / 1;
-    border-radius: var(--radius-lg);
+    background: #05070d;
+    border: 3px solid #38bdf8;
+    border-radius: 16px;
     overflow: hidden;
-    background: #000;
-    border: 1px solid var(--border-subtle);
-    box-shadow: var(--shadow-card);
+    box-shadow:
+        inset 0 0 28px rgba(0, 0, 0, 0.85),
+        0 0 24px rgba(56, 189, 248, 0.18);
+}
+
+.game-wrap::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.03) 0 1px,
+        transparent 1px 3px
+    );
 }
 
 #game {
@@ -63,10 +147,11 @@ body {
     height: 100%;
 }
 
-/* Overlays (menú, puntajes, fin de partida) */
+/* Overlays */
 .overlay {
     position: absolute;
     inset: 0;
+    z-index: 2;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -74,14 +159,13 @@ body {
     gap: 14px;
     padding: 24px;
     text-align: center;
-    background: rgba(11, 15, 23, 0.88);
-    backdrop-filter: blur(6px);
+    background: rgba(9, 11, 20, 0.88);
+    backdrop-filter: blur(4px);
 }
 
 .overlay h1 {
     margin: 0 0 6px;
-    color: var(--accent-gold);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #ffd700;
     font-size: 44px;
     font-weight: 800;
     letter-spacing: 6px;
@@ -90,70 +174,72 @@ body {
 
 .overlay h2 {
     margin: 0 0 4px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 24px;
     letter-spacing: 2px;
-    color: var(--text-main);
+    color: #f8fafc;
 }
 
 .overlay p {
     margin: 0;
-    color: var(--text-muted);
+    color: #94a3b8;
 }
 
 .overlay strong {
-    color: var(--accent-gold);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #ffd700;
     font-size: 20px;
 }
 
 /* Botones */
 button {
     cursor: pointer;
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    padding: 10px 18px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    border: 2px solid rgba(148, 163, 184, 0.45);
+    border-radius: 10px;
+    padding: 10px 22px;
+    font-family: inherit;
     font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    color: var(--text-main);
-    background: var(--bg-panel-elevated);
-    transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    color: #f8fafc;
+    background: #1a2234;
+    transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease;
 }
 
 button:hover {
-    transform: translateY(-1px);
-    border-color: var(--border-accent);
-    background: #223047;
+    border-color: #38bdf8;
+    background: #232e47;
 }
 
 button:active {
-    transform: translateY(0);
+    transform: translateY(2px);
 }
 
 button:focus-visible,
 input:focus-visible {
-    outline: 2px solid var(--border-accent);
+    outline: 2px solid #38bdf8;
     outline-offset: 2px;
 }
 
 .overlay button {
-    min-width: 200px;
+    min-width: 210px;
 }
 
 #play {
-    background: linear-gradient(135deg, #2563eb, #0284c7);
-    border-color: rgba(125, 211, 252, 0.45);
-    color: #fff;
-    box-shadow: 0 6px 20px rgba(2, 132, 199, 0.35);
+    border-color: #fde68a;
+    background: #fb8500;
+    color: #090a10;
+    box-shadow: 0 4px 0 #9e4700;
 }
 
 #play:hover {
-    background: linear-gradient(135deg, #3b82f6, #0ea5e9);
+    background: #ff981a;
 }
 
-/* Formulario de nombre en Game Over */
+#play:active {
+    transform: translateY(3px);
+    box-shadow: none;
+}
+
+/* Formulario Game Over */
 #name-form {
     display: flex;
     flex-direction: column;
@@ -166,17 +252,17 @@ input:focus-visible {
 
 #name-form label {
     font-size: 13px;
-    color: var(--text-muted);
+    color: #94a3b8;
 }
 
 #name-form input {
     width: 100%;
     padding: 9px 12px;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--border-subtle);
-    background: var(--bg-panel);
-    color: var(--text-main);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    border-radius: 10px;
+    border: 1.5px solid rgba(148, 163, 184, 0.38);
+    background: #0e1320;
+    color: #f8fafc;
+    font-family: inherit;
     font-size: 16px;
     text-align: center;
     text-transform: uppercase;
@@ -186,13 +272,19 @@ input:focus-visible {
 #name-form button[type="submit"] {
     width: 100%;
     min-width: unset;
+    border-color: #86efac;
     background: #16a34a;
-    border-color: rgba(74, 222, 128, 0.4);
-    color: #fff;
+    color: #052e16;
+    box-shadow: 0 3px 0 #14532d;
 }
 
 #name-form button[type="submit"]:hover {
     background: #22c55e;
+}
+
+#name-form button[type="submit"]:active {
+    transform: translateY(2px);
+    box-shadow: none;
 }
 
 /* Lista de puntajes dentro del overlay */
@@ -211,10 +303,9 @@ input:focus-visible {
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 15px;
     padding: 7px 6px;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    border-bottom: 1px dashed rgba(148, 163, 184, 0.22);
 }
 
 .scores-list li:last-child {
@@ -222,50 +313,67 @@ input:focus-visible {
 }
 
 .scores-list .pts {
-    color: var(--accent-gold);
+    color: #ffd700;
     font-weight: 700;
 }
 
 .status {
     font-size: 13px;
-    color: var(--text-muted);
+    color: #94a3b8;
     max-width: 300px;
 }
 
-/* Panel lateral de récords */
+/* Panel lateral: placas integradas al gabinete */
 .ranking {
-    flex: 1 1 260px;
-    max-width: 320px;
+    flex: 1 1 250px;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
 }
 
-.ranking section {
-    background: var(--bg-panel);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
-    padding: 18px 20px;
-    box-shadow: var(--shadow-card);
+.plate {
+    flex: 1;
+    background: rgba(10, 14, 24, 0.78);
+    border: 1.5px solid rgba(148, 163, 184, 0.35);
+    border-radius: 14px;
+    padding: 0 16px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow: hidden;
 }
 
-.ranking h2 {
-    margin: 0 0 12px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 13px;
-    font-weight: 700;
+.plate h2 {
+    margin: 0 -16px 14px;
+    padding: 9px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 1.4px;
-    color: var(--text-muted);
+    letter-spacing: 2px;
+    color: #ffd700;
+    background: linear-gradient(90deg, rgba(148, 0, 211, 0.32), rgba(56, 189, 248, 0.12));
+    border-bottom: 1px solid rgba(255, 215, 0, 0.32);
+}
+
+.plate h2::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    background: #38bdf8;
+    box-shadow: 0 0 8px #38bdf8;
+    flex-shrink: 0;
 }
 
 .best {
-    margin: 0;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 34px;
+    margin: auto 0;
+    font-size: 30px;
     font-weight: 800;
-    color: var(--accent-gold);
-    line-height: 1.1;
+    color: #ffd700;
+    line-height: 1.2;
 }
 
 #local-list {
@@ -274,14 +382,13 @@ input:focus-visible {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    gap: 7px;
     font-size: 14px;
 }
 
 #local-list:empty::after {
     content: "Sin partidas guardadas aún";
-    color: var(--text-muted);
+    color: #94a3b8;
     font-style: italic;
 }
 
@@ -290,8 +397,8 @@ input:focus-visible {
     justify-content: space-between;
     align-items: center;
     gap: 16px;
-    padding: 4px 0;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    padding-bottom: 5px;
+    border-bottom: 1px dashed rgba(148, 163, 184, 0.22);
 }
 
 #local-list li:last-child {
@@ -299,27 +406,31 @@ input:focus-visible {
 }
 
 #local-list .pts {
-    color: var(--accent-gold);
+    color: #ffd700;
     font-weight: 700;
 }
 
-/* Responsive para pantallas chicas */
+/* Responsive */
 @media (max-width: 820px) {
+    .cabinet {
+        padding: 14px;
+        border-radius: 20px;
+    }
+
     .ranking {
-        max-width: 500px;
         width: 100%;
         flex-direction: row;
         flex-wrap: wrap;
     }
 
-    .ranking section {
+    .plate {
         flex: 1 1 200px;
     }
 }
 
 @media (max-width: 540px) {
-    body {
-        padding: 12px;
+    .stage {
+        padding: 14px 10px 24px;
     }
 
     .overlay h1 {
