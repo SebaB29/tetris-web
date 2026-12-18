@@ -1,7 +1,7 @@
 import { CONFIG } from "./config.js";
 import { TetrisGame } from "./game.js";
 import { Renderer } from "./renderer.js";
-import { saveLocalRecord, getLocalRecords, getBestScore } from "./scores.js";
+import { saveLocalRecord, getLocalRecords } from "./scores.js";
 
 const $ = (id) => document.getElementById(id);
 
