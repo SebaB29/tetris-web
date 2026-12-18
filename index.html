@@ -9,53 +9,87 @@
 </head>
 
 <body>
-    <main class="layout">
-        <div class="game-wrap">
-            <canvas id="game" width="500" height="500" aria-label="Tablero de Tetris"></canvas>
-
-            <!-- Menú de inicio -->
-            <div id="menu" class="overlay" role="dialog" aria-modal="true" aria-labelledby="menu-title">
-                <h1 id="menu-title">TETRIS</h1>
-                <button id="play" type="button">Jugar</button>
-                <button id="show-scores" type="button">Puntajes</button>
+    <div class="stage">
+        <!-- Piezas difuminadas del fondo -->
+        <div class="bg-pieces" aria-hidden="true">
+            <div class="ghost-piece" style="top:8%;left:6%;grid-template-columns:repeat(4,24px);--c:#38bdf8">
+                <i></i><i></i><i></i><i></i>
             </div>
-
-            <!-- Lista de puntajes -->
-            <div id="scores" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="scores-title">
-                <h2 id="scores-title">PUNTAJES</h2>
-                <ol id="scores-list" class="scores-list"></ol>
-                <p id="scores-empty" class="status hidden">Todavía no hay puntajes. ¡Jugá la primera partida!</p>
-                <button id="back-menu" type="button">Volver</button>
+            <div class="ghost-piece" style="top:20%;right:7%;grid-template-columns:repeat(3,24px);--c:#c084fc">
+                <i style="grid-column:2"></i><i></i><i></i><i></i>
             </div>
-
-            <!-- Fin de partida -->
-            <div id="gameover" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
-                <h2 id="gameover-title">FIN DEL JUEGO</h2>
-                <p>Puntos: <strong id="final-points">0</strong></p>
-
-                <form id="name-form">
-                    <label for="player-name">Ingrese su nombre (máx. 5)</label>
-                    <input id="player-name" name="player" maxlength="5" required autocomplete="off">
-                    <button type="submit">Guardar</button>
-                </form>
-
-                <p id="save-status" class="status" aria-live="polite"></p>
-                <button id="restart" class="hidden" type="button">Volver a Empezar</button>
-                <button id="to-menu" class="hidden" type="button">Menú principal</button>
+            <div class="ghost-piece" style="bottom:14%;left:9%;grid-template-columns:repeat(2,24px);--c:#39ff14">
+                <i></i><i></i><i></i><i></i>
+            </div>
+            <div class="ghost-piece" style="bottom:18%;right:6%;grid-template-columns:repeat(2,24px);--c:#ffd700">
+                <i></i><i style="grid-column:1"></i><i></i><i></i>
+            </div>
+            <div class="ghost-piece" style="top:5%;left:32%;grid-template-columns:repeat(3,24px);--c:#f472b6;opacity:0.14;filter:blur(9px)">
+                <i></i><i></i><i style="grid-column:2"></i><i></i>
+            </div>
+            <div class="ghost-piece" style="top:46%;left:3%;grid-template-columns:24px;--c:#a855f7;opacity:0.15;filter:blur(8px)">
+                <i></i><i></i><i></i><i></i>
+            </div>
+            <div class="ghost-piece" style="bottom:5%;right:28%;grid-template-columns:repeat(2,24px);--c:#22d3ee;opacity:0.14;filter:blur(9px)">
+                <i style="grid-column:2"></i><i style="grid-column:2"></i><i></i><i></i>
             </div>
         </div>
 
-        <aside class="ranking">
-            <section>
-                <h2>Mejor puntaje</h2>
-                <p class="best"><span id="best-score">0</span></p>
-            </section>
-            <section>
-                <h2>Mis récords</h2>
-                <ol id="local-list"></ol>
-            </section>
-        </aside>
-    </main>
+        <div class="cabinet">
+            <header class="marquee">
+                <span class="marquee-title">TETRIS · ARCADE</span>
+                <span class="marquee-tag">GITHUB PAGES · LOCAL</span>
+            </header>
+
+            <main class="layout">
+                <div class="game-wrap">
+                    <canvas id="game" width="500" height="500" aria-label="Tablero de Tetris"></canvas>
+
+                    <!-- Menú de inicio -->
+                    <div id="menu" class="overlay" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+                        <h1 id="menu-title">TETRIS</h1>
+                        <button id="play" type="button">Jugar</button>
+                        <button id="show-scores" type="button">Puntajes</button>
+                    </div>
+
+                    <!-- Lista de puntajes -->
+                    <div id="scores" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="scores-title">
+                        <h2 id="scores-title">PUNTAJES</h2>
+                        <ol id="scores-list" class="scores-list"></ol>
+                        <p id="scores-empty" class="status hidden">Todavía no hay puntajes. ¡Jugá la primera partida!</p>
+                        <button id="back-menu" type="button">Volver</button>
+                    </div>
+
+                    <!-- Fin de partida -->
+                    <div id="gameover" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+                        <h2 id="gameover-title">FIN DEL JUEGO</h2>
+                        <p>Puntos: <strong id="final-points">0</strong></p>
+
+                        <form id="name-form">
+                            <label for="player-name">Ingrese su nombre (máx. 5)</label>
+                            <input id="player-name" name="player" maxlength="5" required autocomplete="off">
+                            <button type="submit">Guardar</button>
+                        </form>
+
+                        <p id="save-status" class="status" aria-live="polite"></p>
+                        <button id="restart" class="hidden" type="button">Volver a Empezar</button>
+                        <button id="to-menu" class="hidden" type="button">Menú principal</button>
+                    </div>
+                </div>
+
+                <aside class="ranking">
+                    <section class="plate">
+                        <h2>Mejor puntaje</h2>
+                        <p class="best"><span id="best-score">0</span></p>
+                    </section>
+                    <section class="plate">
+                        <h2>Mis récords</h2>
+                        <ol id="local-list"></ol>
+                    </section>
+                </aside>
+            </main>
+        </div>
+    </div>
 
     <script type="module" src="js/main.js"></script>
 </body>
